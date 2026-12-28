@@ -1,17 +1,21 @@
 # l2d-hevc
 
-把 MP4（H.264）的影像轉成 H.265（HEVC Main、8 位元 4:2:0），聲音原封不動複製。獨立的 Windows x64 命令列程式，不用安裝。
+把 MP4（H.264）的影像或原始畫格編成 H.265（HEVC Main、8 位元 4:2:0），聲音原封不動複製。獨立的 Windows x64 命令列程式，不用安裝。
 
-A small standalone command-line tool that converts the video track of an MP4 (H.264) to H.265 and copies the audio untouched. Windows x64, no installation.
+A small standalone command-line tool that encodes the video track of an MP4 (H.264), or raw frames, to H.265 and copies the audio untouched. Windows x64, no installation.
 
 ## 用法 Usage
 
 ```
 l2d-hevc probe <寬> <高> <fps>
 l2d-hevc encode <輸入.mp4> <輸出.mp4> [--encoder auto|nvenc|amf|mf|x265] [--quality 0-51] [--force]
+l2d-hevc raw <寬> <高> <fps> <輸出.mp4> [--encoder …] [--quality 0-51] [--timestamps] [--force]
+l2d-hevc mux <影像.mp4> <輸出.mp4> [--audio <聲音.mp4>] [--force]
 l2d-hevc version
 ```
 
+- `raw` 從標準輸入讀 I420 畫格（BT.709、limited range，每格 寬×高×1.5 位元組），只有影像。`--timestamps`：每格前面多 8 個位元組的時間（little-endian，微秒），給間隔不固定的影片用。
+- `mux` 把影像和聲音合成一個檔，都不重新編碼。
 - `auto` 依序試 NVIDIA（NVENC）、AMD（AMF）、Windows Media Foundation（Intel 等）、libx265（CPU），用第一個真的編得出來的。
 - `--quality` 越小越清楚、檔案越大，預設 16。
 - 沒有 `--force` 時不覆蓋既有的檔案。
